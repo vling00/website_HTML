@@ -3,24 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <title>V00's Blog</title>
+    <!-- 獨立的 CSS 檔案 -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- 頁頭區 -->
-    <header>
+    <header class="site-header">
         <h1>盧彥綾的個人部落格</h1>
         <nav>
             <a href="#section1">關於我</a>
+            <a href="#favorites">喜歡的事物</a>
             <a href="#section2">工作經歷</a>
             <a href="#section3">個人能力</a>
             <a href="#section4">風景照片集</a>
-            <a href="#section5">作品成果</a>
+            <a href="#section5">作品與活動經歷</a>
         </nav>
     </header>
     
     <!-- 主內容區 -->
     <main>
-        <!-- 側邊欄補充資訊 -->
-        <aside style="width:40%; float:right;">
+
+        <aside class="quote-box">
             <blockquote>
                 <h3>一句話</h3>
                 <p>生活就像一場旅行，重要的不是目的地，而是沿途的風景和經歷。</p>
@@ -31,20 +34,39 @@
         <article id="section1">
             <header>
                 <h2>關於我</h2>
-                <p>在此部落格中，將分享我在工作上及生活中的點滴。</p>
+                <p>在這裡中，我將持續分享我的生活中的點滴!</p>
             </header>
             <section>
-                <table cellspacing="15">
+                <table class="profile-table">
                     <tr>
-                        <td><img src="assets/images/人海邊.JPG" alt="人海邊 picture" style="width: 300px; height: auto;"></td>
-                        <td><h1>盧彥綾
-                        </h1><p>
-                            <em><strong><a href="https://www.ntue.edu.tw/">國立台北教育大學</a></strong>大學生</em></p></td>
+                        <td><img class="profile-img" src="assets/images/人海邊.JPG" alt="人海邊 picture"></td>
+                        <td>
+                            <h3 class="profile-name">盧彥綾</h3>
+                            <p><em><strong><a href="https://www.ntue.edu.tw/" target="_blank">國立台北教育大學</a></strong>大學生</em></p>
+                        </td>
                     </tr>
                 </table>
             </section>
             <section>
-                <p>我是一位大學生，目前就讀於<mark>國立台北教育大學的資訊科學系</mark> ，個性外向活潑，喜歡與人社交互動，對任何事物都抱有好奇心，很願意學習新事物。</p>
+                <p>我是一位大學生，目前就讀於<mark>國立台北教育大學的資訊科學系</mark>，個性外向活潑，喜歡與人社交互動，對任何事物都抱有好奇心，很願意學習新事物。</p>
+            </section>
+        </article>
+
+        <article id="favorites">
+            <header>
+                <h2>喜歡的事物</h2>
+            </header>
+            <section class="favorites-list">
+                <div class="fav-item">
+                    <h3>🎤 TWICE</h3>
+                    <img class="fav-img" src="assets/images/演唱會.jpg" alt="TWICE 演唱會照片">
+                    <p>超級喜歡 TWICE！去看演唱會是我2025最開心的事🩵。</p>
+                </div>
+                <div class="fav-item">
+                    <h3>🏸 羽球</h3>
+                    <img class="fav-img" src="assets/images/羽球.jpg" alt="羽球照片">
+                    <p>平常最喜歡打羽球，隨時都想跟朋友去打球。</p>
+                </div>
             </section>
         </article>
 
@@ -54,7 +76,7 @@
                 <h2>工作經歷</h2>
             </header>
             <section>
-                <table>
+                <table class="info-table">
                     <thead>
                         <tr>
                             <th>Dates</th>
@@ -85,7 +107,7 @@
                 <h2>個人能力</h2>
             </header>
             <section>
-                <table>
+                <table class="info-table">
                     <tr>
                         <td>領導力</td>
                         <td>⭐⭐⭐⭐</td>
@@ -102,50 +124,47 @@
             </section>
         </article>
 
-
-
         <!-- 圖片作品集介紹與描述 -->
         <article id="section4">
             <h2>風景照片集</h2>
-            <figure style="display:inline-block;">
-                <!-- 改為你的作品 -->
-                <img src="assets/images/海邊.jpg" alt="海景" width="150">
-                <figcaption>海景</figcaption>
-            </figure>
-            <figure style="display:inline-block;">
-                <!-- 改為你的作品 -->
-                <img src="assets/images/清晨.jpg" alt="清晨" width="150">
-                <figcaption>清晨</figcaption>
-            </figure>
-            <figure style="display:inline-block;">
-                <!-- 改為你的作品 -->
-                <img src="assets/images/日出.jpg" alt="日出" width="150">
-                <figcaption>日出</figcaption>
-            </figure>
-            <figure style="display:inline-block;">
-                <!-- 改為你的作品 -->
-                <img src="assets/images/海芋田.jpg" alt="海芋田" width="150">
-                <figcaption>海芋田</figcaption>
-            </figure>
-            <figure style="display:inline-block;">
-                <!-- 改為你的作品 -->
-                <img src="assets/images/城市捷運.jpg" alt="城市捷運" width="150">
-                <figcaption>捷運</figcaption>
-            </figure>
+            <div class="gallery">
+                <figure>
+                    <img src="assets/images/海邊.jpg" alt="海景">
+                    <figcaption>海景</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/清晨.jpg" alt="清晨">
+                    <figcaption>清晨</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/日出.jpg" alt="日出">
+                    <figcaption>日出</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/海芋田.jpg" alt="海芋田">
+                    <figcaption>海芋田</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/城市捷運.jpg" alt="城市捷運">
+                    <figcaption>城市</figcaption>
+                </figure>
+            </div>
         </article>
 
+        <!-- 作品與活動經歷 -->
         <article id="section5">
-            <h2>作品成果</h2>
-            <!-- 改為你的作品 -->
-            <a href="https://www.math.sinica.edu.tw/mathmedia/journals/4899">中研院數學傳播期刊</a>
+            <h2>作品與活動經歷</h2>
+            <p><a href="https://www.math.sinica.edu.tw/mathmedia/journals/4899" target="_blank">中研院數學傳播期刊</a></p>
+            <p><a href="https://daydream.hackit.tw/" target="_blank">Daydream Taiwan黑客松</a></p>
         </article>
 
     </main>
     
     <!-- 頁尾區 -->
     <footer>
-        <p>聯絡我：s111416018@stu.ntue.edu.tw</p>
-        <time datetime="2026-11-22">最後更新日期：2026年11月22日</time>
+        <p>聯絡我：<a href="mailto:s111416018@stu.ntue.edu.tw">s111416018@stu.ntue.edu.tw</a></p>
+        <p><time datetime="2026-12-22">最後更新日期：2026年12月21日</time></p>
+        <p><a href="#">↑ 回到頂端</a></p>
     </footer>
 </body>
 </html>
