@@ -1,82 +1,292 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
-    <title>V00's Blog</title>
-    <!-- 獨立的 CSS 檔案 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+    <title>盧彥綾18 | 個人作品集</title>
+
+    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自訂 CSS 檔案 -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- 頁頭區 -->
-    <header class="site-header">
-        <h1>盧彥綾的個人部落格</h1>
-        <nav>
-            <a href="#section1">關於我</a>
-            <a href="#favorites">喜歡的事物</a>
-            <a href="#section2">工作經歷</a>
-            <a href="#section3">個人能力</a>
-            <a href="#section4">風景照片集</a>
-            <a href="#section5">作品與活動經歷</a>
-        </nav>
-    </header>
-    
-    <!-- 主內容區 -->
-    <main>
+    <!-- ===== Bootstrap 5 響應式導覽列 ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark site-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">盧彥綾的個人部落格</a>
+            <!-- 手機版漢堡選單按鈕 -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="切換導覽列">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#section1">關於我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#favorites">喜歡的事物</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">個人作品集</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">個人技能</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reflection">學習心得</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#section2">經歷</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#section4">風景照片集</a></li>
+                    <!-- 互動功能 1：深色 / 淺色模式切換 -->
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button id="themeToggle" class="btn btn-sm btn-outline-light rounded-pill px-3" type="button">
+                            🌙 深色模式
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-        <aside class="quote-box">
-            <blockquote>
-                <h3>一句話</h3>
-                <p>生活就像一場旅行，重要的不是目的地，而是沿途的風景和經歷。</p>
+    <!-- ===== 主內容區 ===== -->
+    <main class="container my-4 my-md-5 main-container">
+
+        <!-- 側邊引言區塊 -->
+        <aside class="custom-card quote-box mb-4">
+            <blockquote class="mb-0">
+                <h3 class="h5 fw-bold quote-title">一句話</h3>
+                <p class="mb-0">生活就像一場旅行，重要的不是目的地，而是沿途的風景和經歷。</p>
             </blockquote>
         </aside>
 
-        <!-- 個人介紹 -->
-        <article id="section1">
-            <header>
-                <h2>關於我</h2>
-                <p>在這裡中，我將持續分享我的生活中的點滴!</p>
+        <!-- 關於我 -->
+        <article id="section1" class="custom-card mb-4">
+            <header class="mb-3">
+                <h2 class="section-title">關於我</h2>
+                <p class="text-muted mb-0">在這裡中，我將持續分享我的生活中的點滴!</p>
             </header>
-            <section>
-                <table class="profile-table">
-                    <tr>
-                        <td><img class="profile-img" src="assets/images/人海邊.JPG" alt="人海邊 picture"></td>
-                        <td>
-                            <h3 class="profile-name">盧彥綾</h3>
-                            <p><em><strong><a href="https://www.ntue.edu.tw/" target="_blank">國立台北教育大學</a></strong>大學生</em></p>
-                        </td>
-                    </tr>
-                </table>
-            </section>
-            <section>
-                <p>我是一位大學生，目前就讀於<mark>國立台北教育大學的資訊科學系</mark>，個性外向活潑，喜歡與人社交互動，對任何事物都抱有好奇心，很願意學習新事物。</p>
-            </section>
+            <div class="row align-items-center g-4 mt-1">
+                <div class="col-12 col-md-4 text-center">
+                    <img class="img-fluid profile-img shadow-sm" src="assets/images/人海邊.JPG" alt="人海邊 picture">
+                </div>
+                <div class="col-12 col-md-8">
+                    <h3 class="profile-name">盧彥綾</h3>
+                    <p class="mb-3"><em><strong><a href="https://www.ntue.edu.tw/" target="_blank" class="accent-link">國立台北教育大學</a></strong>大學生</em></p>
+                    <p class="mb-0">我是一位大學生，目前就讀於<mark>國立台北教育大學的資訊科學系</mark>，個性外向活潑，喜歡與人社交互動，對任何事物都抱有好奇心，很願意學習新事物。</p>
+                </div>
+            </div>
         </article>
 
-        <article id="favorites">
-            <header>
-                <h2>喜歡的事物</h2>
+        <!-- 喜歡的事物 -->
+        <article id="favorites" class="custom-card mb-4">
+            <header class="mb-3">
+                <h2 class="section-title">喜歡的事物</h2>
             </header>
-            <section class="favorites-list">
-                <div class="fav-item">
-                    <h3>🎤 TWICE</h3>
-                    <img class="fav-img" src="assets/images/演唱會.jpg" alt="TWICE 演唱會照片">
-                    <p>超級喜歡 TWICE！去看演唱會是我2025最開心的事🩵。</p>
+            <div class="row g-4">
+                <div class="col-12 col-md-6">
+                    <div class="fav-item h-100">
+                        <h3 class="h5">🎤 TWICE</h3>
+                        <img class="img-fluid fav-img" src="assets/images/演唱會.jpg" alt="TWICE 演唱會照片">
+                        <p class="mb-0">超級喜歡 TWICE！去看演唱會是我2025最開心的事🩵。</p>
+                    </div>
                 </div>
-                <div class="fav-item">
-                    <h3>🏸 羽球</h3>
-                    <img class="fav-img" src="assets/images/羽球.jpg" alt="羽球照片">
-                    <p>平常最喜歡打羽球，隨時都想跟朋友去打球。</p>
+                <div class="col-12 col-md-6">
+                    <div class="fav-item h-100">
+                        <h3 class="h5">🏸 羽球</h3>
+                        <img class="img-fluid fav-img" src="assets/images/羽球.jpg" alt="羽球照片">
+                        <p class="mb-0">平常最喜歡打羽球，隨時都想跟朋友去打球。</p>
+                    </div>
                 </div>
-            </section>
+            </div>
+        </article>
+
+        <!-- ===== 個人作品集（已空出指定 5 項作品位置供填寫） ===== -->
+        <article id="portfolio" class="custom-card mb-4">
+            <header class="mb-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <h2 class="section-title mb-1">個人作品集 (Portfolio)</h2>
+                    <p class="text-muted small mb-0">收錄本學期課堂指定作品與期中專案</p>
+                </div>
+                <!-- 互動功能 2：作品集分類篩選 -->
+                <div class="btn-group flex-wrap" role="group" aria-label="作品分類篩選">
+                    <button type="button" class="btn btn-sm btn-custom-outline active filter-btn" data-filter="all">全部</button>
+                    <button type="button" class="btn btn-sm btn-custom-outline filter-btn" data-filter="image">圖像/文案</button>
+                    <button type="button" class="btn btn-sm btn-custom-outline filter-btn" data-filter="music">音樂</button>
+                    <button type="button" class="btn btn-sm btn-custom-outline filter-btn" data-filter="project">期中專案</button>
+                </div>
+            </header>
+
+           <div class="row g-4" id="portfolioGrid">
+                <!-- 作品 1：09/22（打開 PDF） -->
+                <div class="col-12 col-md-6 col-lg-4 portfolio-item" data-category="image">
+                    <div class="card portfolio-card h-100">
+                       
+                        <div class="portfolio-placeholder d-flex align-items-center justify-content-center">
+                            <span><img src="assets/images/礁島.png" class="card-img-top portfolio-media" alt="我的礁島想像"></span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-teal mb-2 align-self-start">09/22 圖像作品</span>
+                            <h3 class="card-title h6 fw-bold">《我的礁島想像》——用 Gemini Nano Banana 打造創意圖像</h3>
+                            <p class="card-text small text-muted">我想像的礁島是像卡通一樣，有獨木舟許多朽木。</p>
+                            <p class="small mb-3"><strong>使用工具：</strong>Gemini Nano Banana</p>
+                            <button class="btn btn-sm btn-custom mt-auto" data-bs-toggle="modal" data-bs-target="#modalWork1">查看詳情 (PDF)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品 2：09/29（打開 PDF） -->
+                <div class="col-12 col-md-6 col-lg-4 portfolio-item" data-category="image">
+                    <div class="card portfolio-card h-100">                                       
+                        <div class="portfolio-placeholder d-flex align-items-center justify-content-center">
+                            <span><img src="assets/images/商品.png" class="card-img-top portfolio-media" alt="從 AI 商品到廣告文案"></span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-teal mb-2 align-self-start">09/29 圖像／文案</span>
+                            <h3 class="card-title h6 fw-bold">從 AI 商品到廣告文案</h3>
+                            <p class="card-text small text-muted">將「造型加熱梳 ＋ 多款替換梳頭 ＋ 補妝隨身鏡」完美濃縮在手掌⼤⼩，讓你隨時隨地從容維持滿分髮型！</p>
+                            <p class="small mb-3"><strong>使用工具：</strong>【Gemini】</p>
+                            <button class="btn btn-sm btn-custom mt-auto" data-bs-toggle="modal" data-bs-target="#modalWork2">查看詳情 (PDF)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品 3：10/06（無查看詳情按鈕） -->
+                <div class="col-12 col-md-6 col-lg-4 portfolio-item" data-category="music">
+                    <div class="card portfolio-card h-100">
+                        <div class="portfolio-placeholder d-flex flex-column align-items-center justify-content-center p-3">
+                            <span class="mb-2">🎵 Google Lyria 3.5</span>
+                            <!-- TODO: 替換為你的音檔路徑 -->
+                            <audio controls class="w-100">
+                                <source src="assets/mp3/資二甲_111416018_盧彥綾_1006.mp3" type="audio/mpeg"
+                                您的瀏覽器不支援音訊播放。
+                            </audio>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-teal mb-2 align-self-start">10/06 音樂作品</span>
+                            <h3 class="card-title h6 fw-bold">Google Lyria 3.5 生成式音樂</h3>
+                            <p class="small mb-0"><strong>使用工具：</strong>Google Lyria 3.5</p>
+                        </div>
+                    </div>
+                </div>
+
+           <!-- 作品 4：10/13（放圖片 + 直接連到 Suno 連結） -->
+                <div class="col-12 col-md-6 col-lg-4 portfolio-item" data-category="music">
+                    <div class="card portfolio-card h-100">
+                        <div class="portfolio-placeholder d-flex align-items-center justify-content-center">
+                            <span> <img src="assets/images/suno.png" class="card-img-top portfolio-media" alt="Suno AI 音樂創作"></span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-teal mb-2 align-self-start">10/13 音樂作品</span>
+                            <h3 class="card-title h6 fw-bold">Suno AI，獨一無二的音樂創作</h3>
+                            <p class="card-text small text-muted">【Gravity of You】</p>
+                            <p class="small mb-3"><strong>使用工具：</strong>Suno AI</p>
+                            <a href="https://suno.com/s/YRpDB9nuqxMyerGT" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-custom mt-auto">前往 Suno 聆聽作品</a>
+                        </div>
+                    </div>
+                </div>
+               <!-- 作品 5：期中專案（YouTube 影片 + Canva 簡報） -->
+                <div class="col-12 col-md-6 col-lg-8 portfolio-item" data-category="project">
+                    <div class="card portfolio-card h-100">
+                        <!-- TODO: 可放入預覽圖或影片播放器 -->
+                        <div class="portfolio-placeholder d-flex align-items-center justify-content-center">
+                            <span><img src="assets/images/回家.jpg" class="card-img-top portfolio-media" alt="期中專案"></span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-teal-dark mb-2 align-self-start">期中專案</span>
+                            <h3 class="card-title h6 fw-bold">期中完整作品</h3>
+                            <p class="card-text small text-muted">【Welcome Home】</p>
+                            <p class="small mb-3"><strong>使用工具：</strong>Google flow、Manus、Clideo</p>
+                            <div class="mt-auto d-flex gap-2 flex-wrap">
+                                <a href="https://www.youtube.com/watch?v=CPHVr_qnfF0" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-custom">▶ 前往 YouTube 觀看影片</a>
+                                <a href="https://www.canva.com/design/DAHZLD-NeGA/rKNFuqdH3BcQYTRHc1ge9A/view?utm_content=DAHZLD-NeGA&utm_campaign=designshare&utm_medium=link&utm_source=viewer" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-custom-outline">📄 查看 Canva 簡報</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </article>
+
+        <!-- ===== 個人技能展示 (Skills) ===== -->
+        <article id="skills" class="custom-card mb-4">
+            <header class="mb-3">
+                <h2 class="section-title">個人技能展示 (Skills)</h2>
+            </header>
+            <div class="row g-4">
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small fw-bold mb-1">
+                            <span>HTML、CSS、Bootstrap</span><span>85%</span>
+                        </div>
+                        <div class="progress skill-progress"><div class="progress-bar bg-teal" style="width: 85%"></div></div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small fw-bold mb-1">
+                            <span>AI 圖像生成</span><span>80%</span>
+                        </div>
+                        <div class="progress skill-progress"><div class="progress-bar bg-teal" style="width: 80%"></div></div>
+                    </div>
+                    <div class="mb-3 mb-md-0">
+                        <div class="d-flex justify-content-between small fw-bold mb-1">
+                            <span>AI 音樂生成</span><span>75%</span>
+                        </div>
+                        <div class="progress skill-progress"><div class="progress-bar bg-teal" style="width: 75%"></div></div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small fw-bold mb-1">
+                            <span>文案撰寫</span><span>80%</span>
+                        </div>
+                        <div class="progress skill-progress"><div class="progress-bar bg-teal-dark" style="width: 80%"></div></div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small fw-bold mb-1">
+                            <span>網頁設計</span><span>75%</span>
+                        </div>
+                        <div class="progress skill-progress"><div class="progress-bar bg-teal-dark" style="width: 75%"></div></div>
+                    </div>
+                    <div class="mb-0">
+                        <div class="d-flex justify-content-between small fw-bold mb-1">
+                            <span>影音剪輯</span><span>70%</span>
+                        </div>
+                        <div class="progress skill-progress"><div class="progress-bar bg-teal-dark" style="width: 70%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 保留原本的個人能力軟實力表格 -->
+            <hr class="my-4 opacity-25">
+            <h3 class="h6 fw-bold mb-2" style="color: #2c8c99;">個人特質與能力</h3>
+            <div class="table-responsive">
+                <table class="table info-table mb-0">
+                    <tr>
+                        <td>領導力</td>
+                        <td>⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>執行力</td>
+                        <td>⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>責任心</td>
+                        <td>⭐⭐⭐⭐⭐</td>
+                    </tr>
+                </table>
+            </div>
+        </article>
+
+        <!-- ===== 學習心得與反思 (Reflection) ===== -->
+        <article id="reflection" class="custom-card mb-4">
+            <header class="mb-3">
+                <h2 class="section-title">學習心得與反思 (Reflection)</h2>
+            </header>
+            <p class="mb-2">
+                這學期對我來說最大的收穫，是學會了如何將生成式 AI 工具實際融入創意發想與網頁製作的流程中，並把所有成果整合進屬於自己的個人網站，我覺得非常有成就也有意義，而且這並不會因為這堂課結束而停止，我之後也會持續更新自己的網站。
+            </p>
+            <p class="mb-0">
+                我最滿意的是期中專案。因為是小組作業，大家花很多時間精力再生成圖片，每次很多不如預期的地方，我們會一起討論，最後一起做出成品是我們的心血，所以很喜歡。未來我希望進一步學習 JavaScript 互動設計與前端框架，讓自己的網站能呈現更多豐富的動態效果。
+            </p>
         </article>
 
         <!-- 工作經歷介紹 -->
-        <article id="section2">
-            <header>
-                <h2>工作經歷</h2>
+        <article id="section2" class="custom-card mb-4">
+            <header class="mb-3">
+                <h2 class="section-title">工作經歷</h2>
             </header>
-            <section>
-                <table class="info-table">
+            <div class="table-responsive">
+                <table class="table info-table mb-0">
                     <thead>
                         <tr>
                             <th>Dates</th>
@@ -98,73 +308,199 @@
                         </tr>
                     </tbody>
                 </table>
-            </section>
+            </div>
         </article>
 
-        <!-- 技能介紹 -->
-        <article id="section3">
-            <header>
-                <h2>個人能力</h2>
-            </header>
-            <section>
-                <table class="info-table">
-                    <tr>
-                        <td>領導力</td>
-                        <td>⭐⭐⭐⭐</td>
-                    </tr>
-                    <tr>
-                        <td>執行力</td>
-                        <td>⭐⭐⭐</td>
-                    </tr>
-                    <tr>
-                        <td>責任心</td>
-                        <td>⭐⭐⭐⭐⭐</td>
-                    </tr>
-                </table>
-            </section>
-        </article>
-
-        <!-- 圖片作品集介紹與描述 -->
-        <article id="section4">
-            <h2>風景照片集</h2>
-            <div class="gallery">
-                <figure>
-                    <img src="assets/images/海邊.jpg" alt="海景">
-                    <figcaption>海景</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/清晨.jpg" alt="清晨">
-                    <figcaption>清晨</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/日出.jpg" alt="日出">
-                    <figcaption>日出</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/海芋田.jpg" alt="海芋田">
-                    <figcaption>海芋田</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/城市捷運.jpg" alt="城市捷運">
-                    <figcaption>城市</figcaption>
-                </figure>
+        <!-- 風景照片集（互動功能 3：Bootstrap Carousel 輪播 + 網格圖庫） -->
+        <article id="section4" class="custom-card mb-4">
+            <h2 class="section-title mb-3">風景照片集</h2>
+            <div id="sceneryCarousel" class="carousel slide mb-4 rounded overflow-hidden shadow-sm" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="assets/images/海邊.jpg" class="d-block w-100 carousel-img" alt="海景">
+                        <div class="carousel-caption d-none d-sm-block bg-dark bg-opacity-50 rounded-pill px-3 py-1">海景</div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="assets/images/清晨.jpg" class="d-block w-100 carousel-img" alt="清晨">
+                        <div class="carousel-caption d-none d-sm-block bg-dark bg-opacity-50 rounded-pill px-3 py-1">清晨</div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="assets/images/日出.jpg" class="d-block w-100 carousel-img" alt="日出">
+                        <div class="carousel-caption d-none d-sm-block bg-dark bg-opacity-50 rounded-pill px-3 py-1">日出</div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="assets/images/海芋田.jpg" class="d-block w-100 carousel-img" alt="海芋田">
+                        <div class="carousel-caption d-none d-sm-block bg-dark bg-opacity-50 rounded-pill px-3 py-1">海芋田</div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="assets/images/城市捷運.jpg" class="d-block w-100 carousel-img" alt="城市捷運">
+                        <div class="carousel-caption d-none d-sm-block bg-dark bg-opacity-50 rounded-pill px-3 py-1">城市</div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#sceneryCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">上一張</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#sceneryCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">下一張</span>
+                </button>
+            </div>
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3 text-center gallery">
+                <div class="col">
+                    <figure class="mb-0">
+                        <img src="assets/images/海邊.jpg" class="img-fluid" alt="海景">
+                        <figcaption>海景</figcaption>
+                    </figure>
+                </div>
+                <div class="col">
+                    <figure class="mb-0">
+                        <img src="assets/images/清晨.jpg" class="img-fluid" alt="清晨">
+                        <figcaption>清晨</figcaption>
+                    </figure>
+                </div>
+                <div class="col">
+                    <figure class="mb-0">
+                        <img src="assets/images/日出.jpg" class="img-fluid" alt="日出">
+                        <figcaption>日出</figcaption>
+                    </figure>
+                </div>
+                <div class="col">
+                    <figure class="mb-0">
+                        <img src="assets/images/海芋田.jpg" class="img-fluid" alt="海芋田">
+                        <figcaption>海芋田</figcaption>
+                    </figure>
+                </div>
+                <div class="col">
+                    <figure class="mb-0">
+                        <img src="assets/images/城市捷運.jpg" class="img-fluid" alt="城市捷運">
+                        <figcaption>城市</figcaption>
+                    </figure>
+                </div>
             </div>
         </article>
 
         <!-- 作品與活動經歷 -->
-        <article id="section5">
-            <h2>作品與活動經歷</h2>
-            <p><a href="https://www.math.sinica.edu.tw/mathmedia/journals/4899" target="_blank">中研院數學傳播期刊</a></p>
-            <p><a href="https://daydream.hackit.tw/" target="_blank">Daydream Taiwan黑客松</a></p>
+        <article id="section5" class="custom-card mb-4">
+            <h2 class="section-title mb-3">作品與活動經歷</h2>
+            <p class="mb-2"><a href="https://www.math.sinica.edu.tw/mathmedia/journals/4899" target="_blank" class="accent-link">中研院數學傳播期刊</a></p>
+            <p class="mb-0"><a href="https://daydream.hackit.tw/" target="_blank" class="accent-link">Daydream Taiwan黑客松</a></p>
         </article>
 
     </main>
-    
+
+  <!-- ===== 互動功能 4：作品詳細介紹 Modal（內嵌 PDF 檢視器） ===== -->
+    <!-- 作品 1 PDF Modal -->
+    <div class="modal fade" id="modalWork1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">《我的礁島想像》——用 Gemini Nano Banana 打造創意圖像</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body p-2">
+                    <div class="ratio ratio-4x3 pdf-container">
+                        <iframe src="assets/pdf/資二甲_111416018_盧彥綾_0922.pdf" title="作品 1 PDF" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="assets/pdf/資二甲_111416018_盧彥綾_0922.pdf" target="_blank" class="btn btn-sm btn-custom-outline">另開新視窗檢視 / 下載 PDF</a>
+                    <button type="button" class="btn btn-sm btn-custom" data-bs-dismiss="modal">關閉</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 作品 2 PDF Modal -->
+    <div class="modal fade" id="modalWork2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">從 AI 商品到廣告文案</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body p-2">
+                    <div class="ratio ratio-4x3 pdf-container">
+                        <iframe src="assets/pdf/資二甲_111416018_盧彥綾_0929.pdf" title="作品 2 PDF" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="assets/pdf/資二甲_111416018_盧彥綾_0929.pdf" target="_blank" class="btn btn-sm btn-custom-outline">另開新視窗檢視 / 下載 PDF</a>
+                    <button type="button" class="btn btn-sm btn-custom" data-bs-dismiss="modal">關閉</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 作品 5 PDF Modal -->
+    <div class="modal fade" id="modalWork5" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">期中完整作品</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body p-2">
+                    <div class="ratio ratio-4x3 pdf-container">
+                        <iframe src="assets/pdf/work5.pdf" title="作品 5 PDF" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="assets/pdf/work5.pdf" target="_blank" class="btn btn-sm btn-custom-outline">另開新視窗檢視 / 下載 PDF</a>
+                    <button type="button" class="btn btn-sm btn-custom" data-bs-dismiss="modal">關閉</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 頁尾區 -->
-    <footer>
-        <p>聯絡我：<a href="mailto:s111416018@stu.ntue.edu.tw">s111416018@stu.ntue.edu.tw</a></p>
-        <p><time datetime="2026-12-22">最後更新日期：2026年12月22日</time></p>
-        <p><a href="#">↑ 回到頂端</a></p>
+    <footer class="site-footer text-center py-4">
+        <div class="container">
+            <p class="mb-1">聯絡我：<a href="mailto:s111416018@stu.ntue.edu.tw">s111416018@stu.ntue.edu.tw</a></p>
+            <p class="mb-0"><time datetime="2026-12-22">最後更新日期：2026年12月22日</time></p>
+        </div>
     </footer>
+
+    <!-- 互動功能 5：浮動返回頁首按鈕 -->
+    <button id="backToTop" class="btn btn-custom rounded-circle shadow" type="button" aria-label="返回頂端">↑</button>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 互動功能腳本 -->
+    <script>
+        // 1. 深色 / 淺色模式切換
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlEl = document.documentElement;
+        themeToggle.addEventListener('click', () => {
+            const isDark = htmlEl.getAttribute('data-bs-theme') === 'dark';
+            htmlEl.setAttribute('data-bs-theme', isDark ? 'light' : 'dark');
+            themeToggle.textContent = isDark ? '🌙 深色模式' : '☀️ 淺色模式';
+        });
+
+        // 2. 作品集分類篩選
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                portfolioItems.forEach(item => {
+                    const show = filter === 'all' || item.getAttribute('data-category') === filter;
+                    item.classList.toggle('d-none', !show);
+                });
+            });
+        });
+
+        // 3. 浮動返回頁首按鈕
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('show', window.scrollY > 300);
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
 </body>
 </html>

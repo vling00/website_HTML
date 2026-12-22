@@ -1,82 +1,86 @@
-/* ===== 全局基本設定 ===== */
+/* ===== 全局配色變數與基本設定 ===== */
+:root {
+    --primary: #225e71;
+    --secondary: #2c8c99;
+    --accent: #5eb5be;
+    --bg-body: #eef6f6;
+    --bg-card: #ffffff;
+    --bg-soft: #f4fafa;
+    --border-soft: #d4ebec;
+    --text-main: #2c3e40;
+    --text-muted: #5a7275;
+    --bg-footer: #dfeeee;
+}
+
+/* 深色模式覆寫變數 */
+[data-bs-theme="dark"] {
+    --bg-body: #142022;
+    --bg-card: #1d2d30;
+    --bg-soft: #24383b;
+    --border-soft: #2f494d;
+    --text-main: #e4f0f1;
+    --text-muted: #a6c0c3;
+    --bg-footer: #10191b;
+}
+
 body {
     font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
-    background-color: #eef6f6;   
-    color: #2c3e40;             
-    margin: 0;
+    background-color: var(--bg-body);
+    color: var(--text-main);
     line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-/* ===== 頁頭與導覽列 ===== */
-.site-header {
-    background-color: #225e71;   /* 主題藍綠色 */
+/* ===== 導覽列 ===== */
+.site-navbar {
+    background-color: var(--primary);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.site-navbar .nav-link {
     color: #ffffff;
-    text-align: center;
-    padding: 32px 20px 22px;
-}
-
-.site-header h1 {
-    margin: 0 0 15px 0;
-    letter-spacing: 2px;
-}
-
-nav a {
-    color: #ffffff;
-    text-decoration: none;
-    margin: 0 10px;
-    padding: 6px 14px;
     border-radius: 20px;
+    padding: 6px 14px;
+    transition: background-color 0.25s;
+}
+
+.site-navbar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* ===== 主內容容器 ===== */
+.main-container {
+    max-width: 960px;
+}
+
+/* ===== 自訂卡片樣式 ===== */
+.custom-card {
+    background-color: var(--bg-card);
+    padding: 24px 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(44, 140, 153, 0.08);
     transition: background-color 0.3s;
 }
 
-nav a:hover {
-    background-color: rgba(255, 255, 255, 0.25);
-}
-
-/* ===== 主內容區（置中） ===== */
-main {
-    max-width: 880px;
-    margin: 30px auto;
-    padding: 0 20px;
-}
-
-/* ===== 卡片樣式（所有 article 與 aside） ===== */
-article, .quote-box {
-    background-color: #ffffff;
-    padding: 24px 30px;
-    margin-bottom: 24px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(44, 140, 153, 0.08);
-}
-
-/* 側邊引言區塊 */
 .quote-box {
-    border-left: 5px solid #5eb5be;
-    background-color: #f7fbfb;
+    border-left: 5px solid var(--accent);
+    background-color: var(--bg-soft);
 }
 
-.quote-box blockquote {
-    margin: 0;
-}
-
-.quote-box h3 {
-    color: #2c8c99;
-    margin: 0 0 8px 0;
-}
-
-.quote-box p {
-    margin: 0;
+.quote-title {
+    color: var(--secondary);
 }
 
 /* 區塊標題 */
-h2 {
-    color: #2c8c99;
+.section-title {
+    color: var(--secondary);
     border-bottom: 2px solid #96bfc1;
     padding-bottom: 8px;
-    margin-top: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
 }
 
-/* 螢光筆標記 */
 mark {
     background-color: #c4dcdc;
     color: #1f636b;
@@ -84,150 +88,193 @@ mark {
     border-radius: 4px;
 }
 
-/* ===== 關於我：個人資料區 ===== */
-.profile-table {
-    border-collapse: collapse;
-    margin: 15px 0;
-}
-
-.profile-table td {
-    padding-right: 24px;
-    vertical-align: middle;
-}
-
+/* ===== 關於我 ===== */
 .profile-img {
-    width: 220px;
-    height: auto;
+    width: 100%;
+    max-width: 220px;
     border-radius: 12px;
-    display: block;
 }
 
 .profile-name {
-    font-size: 1.8em;
-    margin: 0 0 8px 0;
-    color: #2c3e40;
-}
-/* ===== 喜歡的事物 ===== */
-.favorites-list {
-    display: flex;
-    flex-wrap: wrap;             /* 視窗變窄時自動換行 */
-    gap: 20px;                   /* 卡片之間的間距 */
-    margin-top: 12px;
+    font-size: 1.8rem;
+    margin-bottom: 6px;
 }
 
+.accent-link {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.accent-link:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* ===== 喜歡的事物 ===== */
 .fav-item {
-    flex: 1 1 280px;             /* 自動均分寬度，最小 280px */
-    background-color: #f4fafa;   /* 極淺藍綠底色 */
-    border: 1px solid #d4ebec;
+    background-color: var(--bg-soft);
+    border: 1px solid var(--border-soft);
     border-radius: 12px;
     padding: 18px;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .fav-item:hover {
-    transform: translateY(-3px); /* 滑鼠移過微微浮起 */
-    box-shadow: 0 4px 12px rgba(44, 140, 153, 0.12);
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(44, 140, 153, 0.14);
 }
 
 .fav-item h3 {
-    color: #2c8c99;
-    margin: 0 0 12px 0;
-    font-size: 1.15em;
+    color: var(--secondary);
+    margin-bottom: 12px;
 }
 
 .fav-img {
     width: 100%;
-    height: 300px;               /* 統一照片高度，版面才會整齊 */
-    object-fit: cover;           /* 保持比例裁切，不拉扯變形 */
+    height: 280px;
+    object-fit: cover;
     border-radius: 8px;
     margin-bottom: 12px;
-    display: block;
 }
 
-.fav-item p {
-    margin: 0;
-    font-size: 0.95em;
-    color: #3f5557;
-}
-/* ===== 工作經歷 & 個人能力表格 ===== */
-.info-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
+/* ===== 個人作品集卡片 ===== */
+.portfolio-card {
+    background-color: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
 }
 
-.info-table th,
-.info-table td {
-    text-align: left;
-    padding: 12px 10px;
-    border-bottom: 1px solid #e3efef;
+.portfolio-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(44, 140, 153, 0.16);
 }
 
+.portfolio-placeholder {
+    height: 170px;
+    background-color: rgba(94, 181, 190, 0.15);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-bottom: 1px dashed var(--border-soft);
+}
+
+.portfolio-media {
+    height: 170px;
+    object-fit: cover;
+}
+
+.bg-teal {
+    background-color: var(--secondary);
+    color: #fff;
+}
+
+.bg-teal-dark {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+/* ===== 自訂按鈕 ===== */
+.btn-custom {
+    background-color: var(--secondary);
+    color: #ffffff;
+    border: none;
+    transition: background-color 0.25s, transform 0.2s;
+}
+
+.btn-custom:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.btn-custom-outline {
+    border: 1px solid var(--secondary);
+    color: var(--secondary);
+    background-color: transparent;
+}
+
+.btn-custom-outline:hover,
+.btn-custom-outline.active {
+    background-color: var(--secondary);
+    color: #ffffff;
+}
+
+/* ===== 技能進度條 ===== */
+.skill-progress {
+    height: 10px;
+    border-radius: 10px;
+    background-color: var(--border-soft);
+}
+
+/* ===== 表格 ===== */
 .info-table th {
-    color: #2c8c99;
+    color: var(--secondary);
     font-weight: bold;
 }
 
-/* ===== 風景照片集 ===== */
-.gallery {
-    text-align: center;
+.info-table td,
+.info-table th {
+    background-color: transparent;
+    color: var(--text-main);
+    border-color: var(--border-soft);
+    padding: 12px 10px;
 }
 
-.gallery figure {
-    display: inline-block;
-    margin: 10px;
-    text-align: center;
+/* ===== 風景照片集 & 輪播 ===== */
+.carousel-img {
+    height: 360px;
+    object-fit: cover;
 }
 
 .gallery img {
-    width: 145px;
-    height: 160px;
-    object-fit: cover;           /* 保持比例不變形 */
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
     border-radius: 8px;
     transition: transform 0.3s;
 }
 
 .gallery img:hover {
-    transform: scale(1.06);      /* 滑鼠移過微放大 */
+    transform: scale(1.06);
 }
 
 .gallery figcaption {
-    font-size: 0.9em;
-    color: #5a7275;
+    font-size: 0.9rem;
+    color: var(--text-muted);
     margin-top: 6px;
 }
 
-/* ===== 超連結樣式 ===== */
-main a {
-    color: #2c8c99;
-    text-decoration: none;
-    font-weight: bold;
+/* ===== 頁尾 ===== */
+.site-footer {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    background-color: var(--bg-footer);
 }
 
-main a:hover {
-    color: #174d54;
-    text-decoration: underline;
-}
-
-/* ===== 頁尾區 ===== */
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #5a7275;
-    font-size: 0.9em;
-    background-color: #dfeeee;
-}
-
-footer p {
-    margin: 6px 0;
-}
-
-footer a {
-    color: #2c8c99;
+.site-footer a {
+    color: var(--secondary);
     text-decoration: none;
 }
 
-footer a:hover {
-    color: #174d54;
+.site-footer a:hover {
     text-decoration: underline;
+}
+
+/* ===== 返回頁首浮動按鈕 ===== */
+#backToTop {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 1000;
+}
+
+#backToTop.show {
+    opacity: 1;
+    pointer-events: auto;
 }
